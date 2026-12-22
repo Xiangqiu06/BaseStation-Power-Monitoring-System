@@ -1,0 +1,28 @@
+[Unit]
+Description=Base Station Backup Power Monitor
+Documentation=file:///opt/basestation/README.md
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/basestation
+ExecStart=/opt/basestation/bin/basestation -c /opt/basestation/config/sensor.conf
+Restart=on-failure
+RestartSec=5
+
+# SIGTERM 退出
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+# 需要串口和 /var/lib
+User=root
+Group=root
+
+# 权限
+ReadWritePaths=/var/lib/basestation /var/log/basestation
+ProtectSystem=full
+ProtectHome=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
